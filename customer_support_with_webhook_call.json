@@ -1,0 +1,489 @@
+{
+  "name": "customer_support_with_webhook_call",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a92aeef4-291e-4a11-829f-0ba973c27b51",
+              "name": "name",
+              "value": "john",
+              "type": "string"
+            },
+            {
+              "id": "be7618dc-90ee-4b89-805d-0fd23a39ff37",
+              "name": "issure type",
+              "value": "login",
+              "type": "string"
+            },
+            {
+              "id": "8a1017cd-057c-4058-bdc7-7b417cd0dc59",
+              "name": "gmail",
+              "value": "hummamabbasi38@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "c250a5ab-eb6f-4c04-b08b-0b1e73f58dbf",
+              "name": "isssu description",
+              "value": "={{ $json.body['issue discription'] }}",
+              "type": "string"
+            },
+            {
+              "id": "025649fb-8726-499f-b244-bdd306dd60e4",
+              "name": "is vip",
+              "value": "false",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -752,
+        208
+      ],
+      "id": "5b55cce8-be8d-48e3-9557-21622bb669c6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ab5cd197-752d-423f-a456-1d86cd505f0e",
+              "leftValue": "={{ $json['is vip'] }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -544,
+        208
+      ],
+      "id": "c55c42fd-f67b-4384-ae81-1970ddd47e4d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Edit Fields').item.json['issure type'] }}",
+                    "rightValue": "billing issue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f2d8b7ed-e787-45e2-b01e-b25c4cd0f2b6"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "491fc101-0ff4-44c5-b7e5-e5852c37c40c",
+                    "leftValue": "={{ $('Edit Fields').item.json['issure type'] }}",
+                    "rightValue": "login",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5f3fa178-6360-4c64-8c1b-8feb1fab7662",
+                    "leftValue": "={{ $('Edit Fields').item.json['issure type'] }}",
+                    "rightValue": "shipment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -256,
+        112
+      ],
+      "id": "fe980eaa-72e9-4c42-b671-eceb3dd10392",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Edit Fields').item.json['issure type'] }}",
+                    "rightValue": "billing issue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f2d8b7ed-e787-45e2-b01e-b25c4cd0f2b6"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "491fc101-0ff4-44c5-b7e5-e5852c37c40c",
+                    "leftValue": "={{ $('Edit Fields').item.json['issure type'] }}",
+                    "rightValue": "login",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5f3fa178-6360-4c64-8c1b-8feb1fab7662",
+                    "leftValue": "={{ $('Edit Fields').item.json['issure type'] }}",
+                    "rightValue": "shipment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        480
+      ],
+      "id": "69a1cc8f-21d0-4f58-a014-6a7190ea5415",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "sendTo": "rajahuzaifawajid0@gmail.com",
+        "subject": "={{ $json['issure type'] }}",
+        "emailType": "text",
+        "message": "=hello humam resolve his / her issue and contact on  {{ $json.gmail }}\n\ndetail to isue is given below: \n{{ $json['isssu description'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        528
+      ],
+      "id": "a806f4d5-0451-45a4-9cb7-2600d5db4120",
+      "name": "Send a message",
+      "webhookId": "9b3f3f2c-146e-4229-b7d6-a3a7314a8418",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ri25v7Zc1n4jfFr6",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "start",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1024,
+        208
+      ],
+      "id": "feb05d60-251a-41e7-bcac-e5b2b2d534e4",
+      "name": "Webhook",
+      "webhookId": "e96ef9f4-8bab-49d6-8282-878e896fcc88"
+    },
+    {
+      "parameters": {
+        "sendTo": "rajahuzaifawajid0@gmail.com",
+        "subject": "={{ $json['issure type'] }}",
+        "emailType": "text",
+        "message": "=hello humam resolve his / her issue and contact on  {{ $json.gmail }}\n\ndetail to isue is given below: \n{{ $json['isssu description'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        -32
+      ],
+      "id": "f9b885cd-fbc0-49c9-91f0-c6d33143fedf",
+      "name": "Send a message1",
+      "webhookId": "9b3f3f2c-146e-4229-b7d6-a3a7314a8418"
+    },
+    {
+      "parameters": {
+        "sendTo": "rajahuzaifawajid0@gmail.com",
+        "subject": "={{ $json['issure type'] }}",
+        "emailType": "text",
+        "message": "=hello humam resolve his / her issue and contact on  {{ $json.gmail }}\n\ndetail to isue is given below: \n{{ $json['isssu description'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        112
+      ],
+      "id": "19a0e22a-8694-4346-9d17-e47b586dd5cc",
+      "name": "Send a message2",
+      "webhookId": "9b3f3f2c-146e-4229-b7d6-a3a7314a8418"
+    },
+    {
+      "parameters": {
+        "sendTo": "rajahuzaifawajid0@gmail.com",
+        "subject": "={{ $json['issure type'] }}",
+        "emailType": "text",
+        "message": "=hello humam resolve his / her issue and contact on  {{ $json.gmail }}\n\ndetail to isue is given below: \n{{ $json['isssu description'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        400
+      ],
+      "id": "5f0a26be-2d93-42f6-bf9f-18e98d5a9b2f",
+      "name": "Send a message3",
+      "webhookId": "9b3f3f2c-146e-4229-b7d6-a3a7314a8418"
+    },
+    {
+      "parameters": {
+        "sendTo": "rajahuzaifawajid0@gmail.com",
+        "subject": "={{ $json['issure type'] }}",
+        "emailType": "text",
+        "message": "=hello humam resolve his / her issue and contact on  {{ $json.gmail }}\n\ndetail to isue is given below: \n{{ $json['isssu description'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        192
+      ],
+      "id": "b70abda6-dd44-46c7-8aae-8719979b7965",
+      "name": "Send a message5",
+      "webhookId": "9b3f3f2c-146e-4229-b7d6-a3a7314a8418"
+    },
+    {
+      "parameters": {
+        "sendTo": "rajahuzaifawajid0@gmail.com",
+        "subject": "={{ $json['issure type'] }}",
+        "emailType": "text",
+        "message": "=hello humam resolve his / her issue and contact on  {{ $json.gmail }}\n\ndetail to isue is given below: \n{{ $json['isssu description'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        672
+      ],
+      "id": "89c28149-cf30-4983-9d84-95df7575dcf8",
+      "name": "Send a message6",
+      "webhookId": "9b3f3f2c-146e-4229-b7d6-a3a7314a8418"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "1563edae-dab3-4b3f-981a-fd6d92643160",
+  "meta": {
+    "instanceId": "416e3dd1900f86733b6458a089abd1ff1b174beecc8067c077c0053e526dcc08"
+  },
+  "nodeGroups": [],
+  "id": "et0WbBustRgIWGgd",
+  "tags": []
+}

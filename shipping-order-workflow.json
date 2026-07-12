@@ -1,0 +1,341 @@
+{
+  "name": "shipping order",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7899f4b3-b8a4-4a1c-9ed4-22633fef8a7f",
+              "name": "order id ",
+              "value": "ORD-12345",
+              "type": "string"
+            },
+            {
+              "id": "b0733a0d-9642-4368-9769-a590eaae2a2e",
+              "name": "CustomerName",
+              "value": "Hassan",
+              "type": "string"
+            },
+            {
+              "id": "0531f1a7-9d2f-4bbc-87ad-c0c6e383234a",
+              "name": "shipping address",
+              "value": "us",
+              "type": "string"
+            },
+            {
+              "id": "9d376e59-bd33-4e4a-bc1a-64621e114b62",
+              "name": "shopping method",
+              "value": "express",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -224,
+        -16
+      ],
+      "id": "fcd9f4a1-7329-4fdb-adc5-4f1040a4840e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b91e390f-032a-471c-8a6e-f34aeeab5cd9",
+              "leftValue": "={{ $json['shopping method'] }}",
+              "rightValue": "standard",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        -16
+      ],
+      "id": "bf5a82dc-c0f6-464e-ae60-9aa78cada127",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['shipping address'] }}",
+                    "rightValue": "us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "7eab2f1d-907b-4e56-aa52-077a58323aec"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "usa"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b49aaed5-e1e7-46f5-b866-b4989bfc6e13",
+                    "leftValue": "={{ $json['shipping address'] }}",
+                    "rightValue": "uk",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "uk"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d79be3cd-2a00-4e79-b0e1-a498b38638e7",
+                    "leftValue": "={{ $json['shipping address'] }}",
+                    "rightValue": "japan",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "japan"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        -112
+      ],
+      "id": "f307ce23-23ed-4b07-832b-fa0fccbd93d1",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['shipping address'] }}",
+                    "rightValue": "us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "7eab2f1d-907b-4e56-aa52-077a58323aec"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "usa"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b49aaed5-e1e7-46f5-b866-b4989bfc6e13",
+                    "leftValue": "={{ $json['shipping address'] }}",
+                    "rightValue": "uk",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "uk"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d79be3cd-2a00-4e79-b0e1-a498b38638e7",
+                    "leftValue": "={{ $json['shipping address'] }}",
+                    "rightValue": "japan",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "japan"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        112
+      ],
+      "id": "9f54549e-6048-4c08-9208-4c35e9c82a43",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "path": "29ee34db-3820-46a5-a453-a83df3b921e0",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        -16
+      ],
+      "id": "8a812bfc-8d41-431d-898a-eb2ef36ec3dd",
+      "name": "Webhook",
+      "webhookId": "29ee34db-3820-46a5-a453-a83df3b921e0"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        []
+      ]
+    },
+    "Switch1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "52f553ce-0d94-4f37-a408-274bae694769",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "416e3dd1900f86733b6458a089abd1ff1b174beecc8067c077c0053e526dcc08"
+  },
+  "nodeGroups": [],
+  "id": "PTdv09glXU6U2hnW",
+  "tags": []
+}

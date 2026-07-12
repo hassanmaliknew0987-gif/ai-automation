@@ -1,0 +1,165 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://api.openweathermap.org/data/2.5/weather?id=524901&appid=c6d3e37036e09bfa7993584df0396c06",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a4f056b4-d1d0-4fa8-853e-bd0196f604e0",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dd757acd-de3f-41c9-bcea-92ae03220972",
+              "name": "weather[0].description",
+              "value": "={{ $json.weather[0].description }}",
+              "type": "string"
+            },
+            {
+              "id": "4235cd32-2201-4e36-add7-31aee0fe1abe",
+              "name": "main.temp",
+              "value": "={{ $json.main.temp }}",
+              "type": "number"
+            },
+            {
+              "id": "51d86eda-9158-434b-9fc7-c518847daec7",
+              "name": "coord.lon",
+              "value": "={{ $json.coord.lon }}",
+              "type": "number"
+            },
+            {
+              "id": "917ba0ad-f76e-45c0-aedd-ba6992f2a0a3",
+              "name": "coord.lat",
+              "value": "={{ $json.coord.lat }}",
+              "type": "number"
+            },
+            {
+              "id": "03cf4923-4cb4-4bdc-b22b-12c18c17ce1f",
+              "name": "sys.country",
+              "value": "={{ $json.sys.country }}",
+              "type": "string"
+            },
+            {
+              "id": "cee50470-0aa0-4a22-96b1-a1da040b9267",
+              "name": "main.pressure",
+              "value": "={{ $json.main.pressure }}",
+              "type": "number"
+            },
+            {
+              "id": "27f61025-0b8d-4fea-9179-c1739895ea69",
+              "name": "main.humidity",
+              "value": "={{ $json.main.humidity }}",
+              "type": "number"
+            },
+            {
+              "id": "15db59b8-b9e4-4a0a-a2d1-1154787b49c4",
+              "name": "main.temp_min",
+              "value": "={{ $json.main.temp_min }}",
+              "type": "number"
+            },
+            {
+              "id": "956c395f-b44e-44d1-8e20-fdb372273825",
+              "name": "main.temp_max",
+              "value": "={{ $json.main.temp_max }}",
+              "type": "number"
+            },
+            {
+              "id": "9ebd408f-ee40-4ca8-b977-ef3d249f1e6f",
+              "name": "main.sea_level",
+              "value": "={{ $json.main.sea_level }}",
+              "type": "number"
+            },
+            {
+              "id": "4d94359d-1d26-4351-8ce1-db4560e4adb3",
+              "name": "main.grnd_level",
+              "value": "={{ $json.main.grnd_level }}",
+              "type": "number"
+            },
+            {
+              "id": "c4e45f8b-70f9-40b7-a2a0-3508a1c3c30f",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "249e698f-cca0-497a-9c9e-745128f76029",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "path": "weather-forcasting",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        0
+      ],
+      "id": "cbce7d4d-3897-454b-91bf-e56eca168c5d",
+      "name": "Webhook",
+      "webhookId": "8041ce04-8a64-45e3-b6eb-0276ed446ae4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "fc7ceb34-e368-404c-8c2e-09af0201e76a",
+  "meta": {
+    "instanceId": "416e3dd1900f86733b6458a089abd1ff1b174beecc8067c077c0053e526dcc08"
+  },
+  "nodeGroups": [],
+  "id": "IP29Jqri6E8gtp6K",
+  "tags": []
+}

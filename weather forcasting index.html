@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weather Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#4facfe,#00c6fb);
+padding:20px;
+
+}
+
+.card{
+
+width:430px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(18px);
+border-radius:25px;
+padding:30px;
+color:#fff;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+}
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+.city{
+
+font-size:32px;
+font-weight:700;
+
+}
+
+.country{
+
+opacity:.8;
+
+}
+
+.icon{
+
+font-size:65px;
+
+}
+
+.temp{
+
+font-size:70px;
+font-weight:700;
+margin-top:20px;
+
+}
+
+.desc{
+
+font-size:22px;
+text-transform:capitalize;
+opacity:.95;
+
+}
+
+.grid{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:25px;
+
+}
+
+.box{
+
+background:rgba(255,255,255,.12);
+padding:18px;
+border-radius:15px;
+text-align:center;
+
+}
+
+.box h4{
+
+font-size:13px;
+font-weight:400;
+opacity:.8;
+margin-bottom:6px;
+
+}
+
+.box p{
+
+font-size:20px;
+font-weight:600;
+
+}
+
+.footer{
+
+margin-top:25px;
+text-align:center;
+font-size:14px;
+opacity:.8;
+
+}
+
+.loading{
+
+text-align:center;
+font-size:18px;
+
+}
+
+.error{
+
+text-align:center;
+color:#ffdddd;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="loading" class="loading">
+Loading Weather...
+</div>
+
+<div id="content" style="display:none;">
+
+<div class="header">
+
+<div>
+
+<div class="city" id="city"></div>
+
+<div class="country" id="country"></div>
+
+</div>
+
+<div class="icon" id="icon">🌍</div>
+
+</div>
+
+<div class="temp" id="temp"></div>
+
+<div class="desc" id="description"></div>
+
+<div class="grid">
+
+<div class="box">
+<h4>Humidity</h4>
+<p id="humidity"></p>
+</div>
+
+<div class="box">
+<h4>Pressure</h4>
+<p id="pressure"></p>
+</div>
+
+<div class="box">
+<h4>Min Temp</h4>
+<p id="tempMin"></p>
+</div>
+
+<div class="box">
+<h4>Max Temp</h4>
+<p id="tempMax"></p>
+</div>
+
+<div class="box">
+<h4>Sea Level</h4>
+<p id="sea"></p>
+</div>
+
+<div class="box">
+<h4>Ground Level</h4>
+<p id="ground"></p>
+</div>
+
+<div class="box">
+<h4>Latitude</h4>
+<p id="lat"></p>
+</div>
+
+<div class="box">
+<h4>Longitude</h4>
+<p id="lon"></p>
+</div>
+
+</div>
+
+<div class="footer" id="time"></div>
+
+</div>
+
+<div id="error" class="error"></div>
+
+</div>
+
+<script>
+
+//====================================================
+// PASTE YOUR N8N TEST OR PRODUCTION URL HERE
+//====================================================
+
+const API_URL = "http://localhost:5678/webhook-test/weather-forcasting";
+
+//====================================================
+
+const icons={
+Clear:"☀️",
+Clouds:"☁️",
+Rain:"🌧️",
+Drizzle:"🌦️",
+Snow:"❄️",
+Thunderstorm:"⛈️",
+Mist:"🌫️",
+Fog:"🌫️",
+Haze:"🌫️"
+};
+
+function celsius(k){
+return Math.round(k-273.15);
+}
+
+fetch(API_URL)
+
+.then(res=>{
+
+if(!res.ok){
+throw new Error("Network Error");
+}
+
+return res.json();
+
+})
+
+.then(data=>{
+
+// if n8n returns an array
+if(Array.isArray(data)){
+data=data[0];
+}
+
+document.getElementById("loading").style.display="none";
+document.getElementById("content").style.display="block";
+
+document.getElementById("city").textContent=data.name || "Unknown City";
+
+document.getElementById("country").textContent=data.sys?.country || "";
+
+document.getElementById("temp").textContent=
+celsius(data.main.temp)+"°C";
+
+document.getElementById("description").textContent=
+data.weather[0].description;
+
+document.getElementById("humidity").textContent=
+data.main.humidity+"%";
+
+document.getElementById("pressure").textContent=
+data.main.pressure+" hPa";
+
+document.getElementById("tempMin").textContent=
+celsius(data.main.temp_min)+"°C";
+
+document.getElementById("tempMax").textContent=
+celsius(data.main.temp_max)+"°C";
+
+document.getElementById("sea").textContent=
+(data.main.sea_level ?? "-")+" hPa";
+
+document.getElementById("ground").textContent=
+(data.main.grnd_level ?? "-")+" hPa";
+
+document.getElementById("lat").textContent=
+data.coord.lat;
+
+document.getElementById("lon").textContent=
+data.coord.lon;
+
+document.getElementById("icon").textContent=
+icons[data.weather[0].main] || "🌍";
+
+document.getElementById("time").textContent=
+new Date().toLocaleString();
+
+})
+
+.catch(err=>{
+
+document.getElementById("loading").style.display="none";
+
+document.getElementById("error").innerHTML=`
+<h2>Unable to load weather</h2>
+<br>
+<p>${err.message}</p>
+`;
+
+console.log(err);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News Dashboard · n8n webhook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f4f6fa;
+            color: #0b1e33;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9edf2;
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dashboard-header h1 small {
+            font-weight: 400;
+            font-size: 0.8rem;
+            background: #eef2f6;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            color: #475569;
+        }
+
+        .webhook-badge {
+            background: #f1f5f9;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #1e293b;
+            border: 1px solid #d1d9e6;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .webhook-badge .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            margin-right: 4px;
+            animation: pulse-dot 1.8s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            border: 1px solid #edf2f7;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e2e8f0;
+            display: block;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .card-body {
+            padding: 1.2rem 1.4rem 1.4rem 1.4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-source {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4b5563;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .card-source .src-name {
+            background: #f1f5f9;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+        }
+
+        .card-source .src-date {
+            color: #64748b;
+            font-weight: 400;
+            text-transform: none;
+        }
+
+        .card-source .src-author {
+            color: #94a3b8;
+            font-weight: 400;
+            text-transform: none;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0.3rem 0 0.5rem 0;
+            color: #0b1e33;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: #334155;
+            margin-bottom: 0.8rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid #edf2f7;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .card-meta a {
+            color: #1e4f8a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b9c7db;
+        }
+
+        .card-meta a:hover {
+            color: #0b2b55;
+            border-bottom: 1px solid #0b2b55;
+        }
+
+        .source-id-badge {
+            background: #f1f5f9;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            color: #475569;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            background: white;
+            border-radius: 40px;
+            border: 2px dashed #dce2ea;
+            color: #64748b;
+        }
+
+        .empty-state strong {
+            color: #1e293b;
+        }
+
+        .empty-state .webhook-hint {
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .loading-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            background: white;
+            border-radius: 40px;
+            color: #64748b;
+        }
+
+        .loading-state .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #1e4f8a;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .payload-preview {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1rem 1.4rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem 1.8rem;
+            color: #334155;
+        }
+        .payload-preview .label {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .payload-preview code {
+            background: #eef2f6;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+        .payload-preview .item-count {
+            background: #dbeafe;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1e4f8a;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .dashboard-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+                border-radius: 28px;
+                padding: 1rem 1.2rem;
+            }
+            .dashboard-header h1 { font-size: 1.2rem; }
+            .webhook-badge { font-size: 0.7rem; padding: 0.3rem 0.8rem; }
+            .news-grid { grid-template-columns: 1fr; }
+            .payload-preview { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>
+                📰 News Aggregator
+                <small>n8n · webhook</small>
+            </h1>
+            <div class="webhook-badge">
+                <span class="dot"></span>
+                <span>POST</span>
+                <span>http://http://localhost:5678/webhook-test/news-poster</span>
+            </div>
+        </div>
+
+        <!-- Payload / status -->
+        <div class="payload-preview" id="payloadPreview">
+            <span><span class="label">⬇️ status:</span> <span id="statusText" style="color:#f59e0b;">● loading...</span></span>
+            <span><span class="label">📦 items:</span> <span id="itemCount" class="item-count">0</span></span>
+            <span><span class="label">🔗 endpoint:</span> <code>http://localhost:5678/webhook-test/news-poster</code></span>
+        </div>
+
+        <!-- News Grid -->
+        <div class="news-grid" id="newsGrid">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p><strong>Loading news from webhook...</strong></p>
+                <p style="font-size: 0.9rem; margin-top: 0.4rem;">Fetching 19 items from n8n workflow</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const WEBHOOK_URL = "http://localhost:5678/webhook-test/news-poster";
+            const grid = document.getElementById('newsGrid');
+            const statusText = document.getElementById('statusText');
+            const itemCount = document.getElementById('itemCount');
+
+            function renderCards(data) {
+                if (!data || data.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <div style="font-size: 2.4rem; margin-bottom: 0.8rem;">📭</div>
+                            <strong>No news items received</strong>
+                            <p style="margin-top: 0.4rem;">Your webhook returned 0 items. Make sure your n8n workflow is sending data.</p>
+                            <div class="webhook-hint">http://localhost:5678/webhook-test/news-poster</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let cardsHtml = '';
+                data.forEach((item, index) => {
+                    const sourceName = item.source?.name || item.source || 'Unknown source';
+                    const title = item.title || 'Untitled';
+                    const description = item.description || '';
+                    const urlToImage = item.urlToImage || item.image || '';
+                    const publishedAt = item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date unknown';
+                    const url = item.url || '#';
+                    const sourceId = item.source?.id !== undefined ? String(item.source.id) : 'null';
+                    
+                    let authorDisplay = '';
+                    if (item.author) {
+                        const match = item.author.match(/facebook\.com\/([^/]+)/);
+                        authorDisplay = match ? `@${match[1]}` : item.author;
+                    }
+
+                    cardsHtml += `
+                        <div class="news-card">
+                            <img class="card-image" src="${urlToImage}" alt="${title}" loading="lazy" onerror="this.style.display='none'" />
+                            <div class="card-body">
+                                <div class="card-source">
+                                    <span class="src-name">${sourceName}</span>
+                                    <span class="src-date">${publishedAt}</span>
+                                    ${authorDisplay ? `<span class="src-author">· ${authorDisplay}</span>` : ''}
+                                </div>
+                                <div class="card-title">${title}</div>
+                                <div class="card-desc">${description}</div>
+                                <div class="card-meta">
+                                    <a href="${url}" target="_blank" rel="noopener">Read full story →</a>
+                                    <span class="source-id-badge">#${index + 1} · id: ${sourceId}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                grid.innerHTML = cardsHtml;
+                itemCount.textContent = data.length;
+                statusText.innerHTML = '✅ <span style="color:#16a34a;">● active</span>';
+            }
+
+            async function fetchNews() {
+                try {
+                    statusText.innerHTML = '⏳ <span style="color:#f59e0b;">● fetching...</span>';
+                    
+                    const response = await fetch(WEBHOOK_URL, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                        },
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    console.log('Webhook response:', data);
+
+                    // Handle different response structures
+                    let items = [];
+                    if (Array.isArray(data)) {
+                        items = data;
+                    } else if (data && Array.isArray(data.items)) {
+                        items = data.items;
+                    } else if (data && Array.isArray(data.data)) {
+                        items = data.data;
+                    } else if (data && typeof data === 'object') {
+                        // If it's a single object, wrap it in an array
+                        items = [data];
+                    } else {
+                        items = [];
+                    }
+
+                    renderCards(items);
+
+                } catch (error) {
+                    console.error('Error fetching webhook data:', error);
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <div style="font-size: 2.4rem; margin-bottom: 0.8rem;">⚠️</div>
+                            <strong>Failed to fetch news</strong>
+                            <p style="margin-top: 0.4rem; color: #dc2626;">${error.message}</p>
+                            <p style="margin-top: 0.4rem; font-size: 0.85rem;">Make sure n8n is running and the webhook URL is correct.</p>
+                            <div class="webhook-hint">${WEBHOOK_URL}</div>
+                            <button onclick="location.reload()" style="margin-top: 1rem; padding: 0.5rem 1.5rem; background: #1e4f8a; color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer;">↻ Retry</button>
+                        </div>
+                    `;
+                    statusText.innerHTML = '❌ <span style="color:#dc2626;">● error</span>';
+                    itemCount.textContent = '0';
+                }
+            }
+
+            // Auto-fetch on page load
+            fetchNews();
+
+            // Optionally, refresh every 60 seconds
+            // setInterval(fetchNews, 60000);
+        })();
+    </script>
+</body>
+</html>

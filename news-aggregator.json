@@ -1,0 +1,153 @@
+{
+  "name": "newsposter",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://newsapi.org/v2/top-headlines?country=us&apiKey=7d81db7053074d71a3b4f11678ab7040",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -480,
+        304
+      ],
+      "id": "4da4a93f-8259-4591-80e3-157a3afd9cc7",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "articles",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        304
+      ],
+      "id": "b08a3312-c640-48cd-b991-b1956f7ada5b",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6fe4bd52-b9d4-468e-86de-2f5596cefa0b",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "object"
+            },
+            {
+              "id": "dee498c3-99a5-4a4b-9a3d-79202c2f2605",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "24200a9e-dd36-4f1c-8631-7266202c2156",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "a7bf4753-dfa5-40ee-a9cf-63e558d18e8a",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "35361234-be00-4c14-bbac-f71f6575fa32",
+              "name": "urlToImage",
+              "value": "={{ $json.urlToImage }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -96,
+        304
+      ],
+      "id": "2d9d36bf-0abb-42a1-9b8e-ef5a3a1c634c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "path": "news-poster",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -688,
+        304
+      ],
+      "id": "0351c4ea-086d-446f-acf5-92ba35d2bf33",
+      "name": "Webhook",
+      "webhookId": "36ffb925-1687-4dbd-8f69-d706e6d33211"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "eddaa065-8814-405f-9d86-ba0ef24daa7d",
+  "meta": {
+    "instanceId": "416e3dd1900f86733b6458a089abd1ff1b174beecc8067c077c0053e526dcc08"
+  },
+  "nodeGroups": [],
+  "id": "eF9WZQbIaZGoxYbP",
+  "tags": []
+}
